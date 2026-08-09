@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#09070d">
+  <title>RETROLENS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="rec-dot"></span> RETROLENS</div>
+      <div id="clock">--.--.---- --:--:--</div>
+    </header>
+
+    <section class="viewer">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="canvas"></canvas>
+      <canvas id="drawCanvas"></canvas>
+
+      <div id="loading" class="overlay">
+        <div class="loader"></div>
+        <b>MEMUAT RETROLENS...</b>
+        <small id="loadText">Menyiapkan hand tracking</small>
+      </div>
+
+      <div id="permission" class="overlay hidden">
+        <div class="panel">
+          <h2>📷 Kamera diperlukan</h2>
+          <p>Izinkan akses kamera agar RETROLENS bisa bekerja di HP.</p>
+          <button id="startBtn">AKTIFKAN KAMERA</button>
+        </div>
+      </div>
+
+      <div class="hud top-left">
+        <span id="status">SIAP</span>
+        <span id="fps">FPS --</span>
+      </div>
+      <div class="hud bottom-left">
+        <span id="mode">LENSA</span>
+        <span id="lens">MONO</span>
+        <span id="photos">FOTO 0</span>
+      </div>
+      <div class="hud bottom-right" id="orientation">ROLL +0 PITCH +0 YAW +0</div>
+    </section>
+
+    <section class="controls">
+      <button id="lensBtn">Lensa</button>
+      <button id="modeBtn">Mode</button>
+      <button id="penBtn">Pena</button>
+      <button id="clearBtn">Hapus</button>
+      <button id="shotBtn" class="primary">📸 FOTO</button>
+      <button id="saveBtn">Simpan</button>
+      <button id="debugBtn">Debug</button>
+    </section>
+
+    <p class="hint">
+      LENSA: bentuk <b>L</b> dengan dua tangan untuk membentuk frame.
+      Tunjuk tahan untuk masuk GAMBAR. TELAPAK tahan untuk kembali.
+      GAMBAR: telunjuk untuk menggambar, kepal untuk menghapus, peace untuk berhenti menggambar.
+    </p>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
